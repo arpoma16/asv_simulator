@@ -118,6 +118,9 @@
 
   <plugin filename="gz-sim-odometry-publisher-system"
           name="gz::sim::systems::OdometryPublisher">
+    <odom_topic>/x500/odometry</odom_topic>
+    <odom_covariance_topic>/x500/odometry_with_covariance</odom_covariance_topic>
+    <tf_topic>/x500/pose</tf_topic>
     <odom_frame>x500/odom</odom_frame>
     <robot_base_frame>x500/base_link</robot_base_frame>
     <odom_publish_frequency>50</odom_publish_frequency>

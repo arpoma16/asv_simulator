@@ -115,6 +115,9 @@
     </link>
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/floating_windturbine/odometry</odom_topic>
+      <odom_covariance_topic>/floating_windturbine/odometry_with_covariance</odom_covariance_topic>
+      <tf_topic>/floating_windturbine/pose</tf_topic>
       <odom_frame>floating_windturbine/odom</odom_frame>
       <robot_base_frame>floating_windturbine/platform</robot_base_frame>
       <odom_publish_frequency>20</odom_publish_frequency>

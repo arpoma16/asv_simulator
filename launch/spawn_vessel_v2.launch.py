@@ -12,7 +12,6 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     package_share = get_package_share_directory('asv_simulator')
-    joint_state = ['/world/', LaunchConfiguration('world'), '/model/vessel_v2/joint_state']
     model_file = os.path.join(
         package_share,
         'models',
@@ -46,16 +45,13 @@ def generate_launch_description():
         output='screen',
         arguments=[
             '/vessel_v2/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
-            '/model/vessel_v2/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-            [*joint_state, '@sensor_msgs/msg/JointState[gz.msgs.Model'],
+            '/vessel_v2/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/vessel_v2/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
             '/vessel_v2/camera@sensor_msgs/msg/Image[gz.msgs.Image',
             '/vessel_v2/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
             '/vessel_v2/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
             '/vessel_v2/sonar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
             '/vessel_v2/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
-        ],
-        remappings=[
-            (joint_state, '/joint_states'),
         ],
     )
 

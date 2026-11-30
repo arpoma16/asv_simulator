@@ -11,6 +11,7 @@
       <linkName>propeller_left_link</linkName>
       <actuator_number>0</actuator_number>
       <turningDirection>ccw</turningDirection>
+      <robotNamespace>nautilus</robotNamespace>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorType>force_polynomial</motorType>
       <controlMethod>rpm</controlMethod>
@@ -25,6 +26,7 @@
       <linkName>propeller_right_link</linkName>
       <actuator_number>1</actuator_number>
       <turningDirection>cw</turningDirection>
+      <robotNamespace>nautilus</robotNamespace>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorType>force_polynomial</motorType>
       <controlMethod>rpm</controlMethod>
@@ -193,11 +195,14 @@
 
     <plugin filename="gz-sim-joint-state-publisher-system"
             name="gz::sim::systems::JointStatePublisher">
-      <topic>/model/nautilus_vessel/joint_state</topic>
+      <topic>/nautilus/joint_states</topic>
     </plugin>
 
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/nautilus/odometry</odom_topic>
+      <odom_covariance_topic>/nautilus/odometry_with_covariance</odom_covariance_topic>
+      <tf_topic>/nautilus/pose</tf_topic>
       <odom_frame>nautilus_vessel/odom</odom_frame>
       <robot_base_frame>nautilus_vessel/base_link</robot_base_frame>
       <odom_publish_frequency>20</odom_publish_frequency>

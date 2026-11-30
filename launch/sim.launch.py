@@ -121,7 +121,7 @@ def generate_launch_description():
                 executable='parameter_bridge',
                 name='windturbine_odometry_bridge',
                 arguments=[
-                    '/model/floating_windturbine/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+                    '/floating_windturbine/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
                 ],
                 output='screen',
             ),

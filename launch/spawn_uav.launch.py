@@ -14,6 +14,8 @@ from launch_ros.actions import Node
 
 def spawn_nodes(context):
     package_share = get_package_share_directory('asv_simulator')
+    # PX4's Gazebo bridge resolves the native sensor path from the model name.
+    # The ROS bridge exposes this fix at /x500/gps/fix.
     navsat_topic = [
         '/world/', LaunchConfiguration('world'),
         '/model/x500/link/base_link/sensor/navsat_sensor/navsat',
@@ -67,7 +69,7 @@ def spawn_nodes(context):
         name='x500_bridge',
         output='screen',
         arguments=[
-            '/model/x500/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/x500/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             *command_bridges,
             [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
         ],

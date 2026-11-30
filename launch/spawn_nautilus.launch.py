@@ -18,8 +18,8 @@ def generate_launch_description():
         'nautilus_vessel',
         'model.sdf',
     )
-    odom_topic = '/model/nautilus_vessel/odometry'
-    joint_state_topic = '/model/nautilus_vessel/joint_state'
+    odom_topic = '/nautilus/odometry'
+    joint_state_topic = '/nautilus/joint_states'
 
     spawn = Node(
         package='ros_gz_sim',
@@ -46,11 +46,10 @@ def generate_launch_description():
         name='nautilus_bridge',
         output='screen',
         arguments=[
-            '/nautilus_vessel/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
+            '/nautilus/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
             f'{odom_topic}@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             f'{joint_state_topic}@sensor_msgs/msg/JointState[gz.msgs.Model',
         ],
-        remappings=[(joint_state_topic, '/nautilus_vessel/joint_states')],
     )
 
     return LaunchDescription([

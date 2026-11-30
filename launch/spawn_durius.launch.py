@@ -55,7 +55,7 @@ def generate_launch_description():
         name='durius_bridge',
         output='screen',
         arguments=[
-            '/model/durius/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/durius/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
         ],
     )
 

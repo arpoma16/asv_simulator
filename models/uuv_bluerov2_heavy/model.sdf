@@ -576,6 +576,9 @@
         </plugin>
 
         <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+            <odom_topic>/uuv_bluerov2_heavy/odometry</odom_topic>
+            <odom_covariance_topic>/uuv_bluerov2_heavy/odometry_with_covariance</odom_covariance_topic>
+            <tf_topic>/uuv_bluerov2_heavy/pose</tf_topic>
             <odom_frame>uuv_bluerov2_heavy/odom</odom_frame>
             <robot_base_frame>uuv_bluerov2_heavy/base_link</robot_base_frame>
             <odom_publish_frequency>50</odom_publish_frequency>

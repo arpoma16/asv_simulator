@@ -44,7 +44,7 @@ def generate_launch_description():
         name='uuv_bridge',
         output='screen',
         arguments=[
-            '/model/uuv_bluerov2_heavy/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/uuv_bluerov2_heavy/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/uuv_bluerov2_heavy/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
         ],
     )

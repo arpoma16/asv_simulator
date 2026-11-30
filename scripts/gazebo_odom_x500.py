@@ -17,7 +17,7 @@ class X500OdometryTF(Node):
 
         self.subscription = self.create_subscription(
             Odometry,
-            '/model/x500/odometry',
+            '/x500/odometry',
             self.odom_callback,
             10
         )

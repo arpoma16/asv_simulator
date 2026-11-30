@@ -325,6 +325,9 @@
     </plugin> -->
 
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/vessel_v2/odometry</odom_topic>
+      <odom_covariance_topic>/vessel_v2/odometry_with_covariance</odom_covariance_topic>
+      <tf_topic>/vessel_v2/pose</tf_topic>
       <odom_frame>odom</odom_frame>
       <robot_base_frame>base_link</robot_base_frame>
       <odom_publish_frequency>50</odom_publish_frequency>
@@ -363,7 +366,9 @@
     </plugin>
 
         
-    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/vessel_v2/joint_states</topic>
+    </plugin>
 
   </model>
 </sdf>

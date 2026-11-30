@@ -84,7 +84,8 @@ def vessel_sensor_nodes():
 def vehicle_nodes(context):
     world = LaunchConfiguration('world').perform(context)
     model = LaunchConfiguration('model').perform(context)
-    odom_topic = f'/model/{model}/odometry'
+    namespace = 'nautilus' if model == 'nautilus_vessel' else model
+    odom_topic = f'/{namespace}/odometry'
     odom_frame = 'odom' if model == 'vessel_v2' else f'{model}/odom'
 
     publishers = [
@@ -110,7 +111,7 @@ def vehicle_nodes(context):
     publishers.append(Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        namespace='' if model == 'vessel_v2' else model,
+        namespace=namespace,
         parameters=[{
             'robot_description': robot_description,
             'frame_prefix': f'{model}/' if model in (
