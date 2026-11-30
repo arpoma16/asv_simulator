@@ -57,7 +57,7 @@ def generate_launch_description():
         DeclareLaunchArgument('world', default_value='ocean_world'),
         DeclareLaunchArgument('x', default_value='-10.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
-        DeclareLaunchArgument('z', default_value='0.098'),
+        DeclareLaunchArgument('z', default_value='0.079753'),
         DeclareLaunchArgument('roll', default_value='0.0'),
         DeclareLaunchArgument('pitch', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),

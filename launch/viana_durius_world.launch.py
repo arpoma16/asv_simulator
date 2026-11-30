@@ -37,6 +37,6 @@ def generate_launch_description():
             'spawn_uuv.launch.py', x='0.0', y='-18.0', z='-2.5',
             yaw=str(math.pi / 5),
         ),
-        # Nautilus starts at (-37, -17, 0.098) with yaw zero.
-        include('spawn_uav.launch.py', x='-38.02', y='-17.0', z='0.16'),
+        # The Nautilus deck starts at world Z = 0.079753 + 0.030 m.
+        include('spawn_uav.launch.py', x='-38.02', y='-17.0', z='0.141753'),
     ])

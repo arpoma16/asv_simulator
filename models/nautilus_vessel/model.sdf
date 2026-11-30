@@ -35,77 +35,39 @@
       <negativeThrustPolynomial>[0, 150, 0, 0]</negativeThrustPolynomial>
     </plugin>
 
-    <!-- Equilibrium height for 260 kg on the buoyancy boxes in seawater. -->
-    <pose>0 0 0.098 0 0 0</pose>
+    <!-- Initial height from the upright box displacement calculation. -->
+    <pose>0 0 0.079753 0 0 0</pose>
 
     <link name="base_link">
       <inertial>
-        <!-- CAD CG (0, -0.1, -0.05) transformed into the body frame. -->
-        <pose>0.1 0 -0.05 0 0 0</pose>
+        <!-- Effective ballast and forward trim for the stock buoyancy system. -->
+        <pose>0.1057 0 -0.300 0 0 0</pose>
         <!-- Two 1 g propeller links keep total model mass equal to 260 kg. -->
         <mass>259.998</mass>
         <inertia>
-          <!-- CAD X/Y moments swap under the CAD-to-body rotation. -->
-          <ixx>187.0</ixx>
+          <!-- Estimated from the CAD waterplane and nominal vessel mass. -->
+          <ixx>27.0</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>88.0</iyy>
+          <iyy>140.0</iyy>
           <iyz>0</iyz>
-          <izz>215.0</izz>
+          <izz>164.0</izz>
         </inertia>
       </inertial>
 
-      <!-- Separate fore and aft volumes restore pitch in Gazebo 8.15,
-           where the buoyancy plugin slices each shape along its local Z axis.
-           Their longitudinal center matches the center of mass. -->
-      <collision name="port_forward_collision">
-        <pose>0.775 0.52 0 0 0 0</pose>
+      <!-- One box matched to the CAD waterplane area and nominal waterline.
+           The top at body Z = 0.030 m represents the aft landing surface. -->
+      <collision name="collision_hull">
+        <pose>0.099987 0 -0.0725 0 0 0</pose>
         <geometry>
           <box>
-            <size>1.35 0.40 0.43</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <collision name="port_aft_collision">
-        <pose>-0.575 0.52 0 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>1.35 0.40 0.43</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <collision name="starboard_forward_collision">
-        <pose>0.775 -0.52 0 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>1.35 0.40 0.43</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <collision name="starboard_aft_collision">
-        <pose>-0.575 -0.52 0 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>1.35 0.40 0.43</size>
-          </box>
-        </geometry>
-      </collision>
-
-      <!-- Support the X500 skids on the aft deck shown in the hull mesh. -->
-      <collision name="aft_deck_collision">
-        <pose>-1.02 0 0.015 0 0 0</pose>
-        <geometry>
-          <box>
-            <size>0.50 0.46 0.03</size>
+            <size>2.70 0.985 0.205</size>
           </box>
         </geometry>
       </collision>
 
       <visual name="hull_visual">
-        <!-- Align the assembled CAD to the shaft axis and buoyancy-box keel.
+        <!-- Align the assembled CAD to the shaft axis and model frame.
              The exported hull already contains both visible motor assemblies. -->
         <pose>-0.404 0 -0.470 0 0 1.094045</pose>
         <geometry>
@@ -206,8 +168,7 @@
 
     <!--
       Gazebo Harmonic's Hydrodynamics system uses signed damping derivatives.
-      Only the supplied linear and quadratic terms are included; no added mass
-      or propulsion coefficients are invented here.
+      The model includes drag derivatives and the pitch moment of surge drag.
     -->
     <plugin filename="gz-sim-hydrodynamics-system"
             name="gz::sim::systems::Hydrodynamics">
@@ -220,6 +181,10 @@
       <zWabsW>-300</zWabsW>
       <kP>-150</kP>
       <kPabsP>-120</kPabsP>
+      <!-- Surge drag acts below the link origin, at effective body Z = -0.17 m.
+           M_y = z * F_x, using the same signed derivatives as xU/xUabsU. -->
+      <mU>17.0</mU>
+      <mUabsU>9.35</mUabsU>
       <mQ>-200</mQ>
       <mQabsQ>-180</mQabsQ>
       <nR>-120</nR>
