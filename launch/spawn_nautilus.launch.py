@@ -58,6 +58,7 @@ def generate_launch_description():
             '/nautilus/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
             f'{odom_topic}@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             f'{joint_state_topic}@sensor_msgs/msg/JointState[gz.msgs.Model',
+            '/nautilus/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
         ],
         remappings=[
             (imu_topic, '/nautilus/imu/data'),

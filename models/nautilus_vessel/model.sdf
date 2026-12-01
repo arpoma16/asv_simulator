@@ -93,6 +93,17 @@
           <specular>0.25 0.25 0.25 1</specular>
         </material>
       </visual>
+
+      <!-- GPS fix in the world's spherical coordinates (needs the NavSat system
+           plugin and <spherical_coordinates> in the world). It is a sensor on
+           base_link, with no extra link, so mass and hydrodynamics are unchanged.
+           The control chain still uses odometry (use_gps=False). -->
+      <sensor name="gps_sensor" type="navsat">
+        <pose>0 0 0.3 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <topic>/nautilus/gps/fix</topic>
+      </sensor>
     </link>
 
     <link name="propeller_left_link">
