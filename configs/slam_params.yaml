@@ -5,7 +5,7 @@ slam_toolbox:
     odom_frame: odom
     map_frame: map
     base_frame: base_link
-    scan_topic: /vessel_v2/lidar_2d
+    scan_topic: /tug_boat/lidar_2d
     mode: mapping
 
     # Parametri del sensore e della mappa

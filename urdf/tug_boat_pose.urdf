@@ -1,5 +1,5 @@
 <sdf version='1.11'>
-  <model name='vessel_v2'>
+  <model name='tug_boat'>
     <link name='base_link'>
       <inertial>
         <mass>55000</mass>
@@ -25,7 +25,7 @@
         <pose>-2.5 0 0.78000000000000003 0 0 0</pose>
         <geometry>
           <mesh>
-            <uri>vessel_v2/meshes/vessel_simplified.stl</uri>
+            <uri>tug_boat/meshes/vessel_simplified.stl</uri>
             <scale>0.055599999999999997 0.055599999999999997 0.055599999999999997</scale>
           </mesh>
         </geometry>
@@ -52,7 +52,7 @@
         <pose>0 0 0 0 0 3.1400000000000001</pose>
         <geometry>
           <mesh>
-            <uri>vessel_v2/meshes/vessel_propeller_simplified.stl</uri>
+            <uri>tug_boat/meshes/vessel_propeller_simplified.stl</uri>
             <scale>0.10000000000000001 0.10000000000000001 0.10000000000000001</scale>
           </mesh>
         </geometry>
@@ -79,7 +79,7 @@
         <pose>0 0 0 0 0 3.1400000000000001</pose>
         <geometry>
           <mesh>
-            <uri>vessel_v2/meshes/vessel_propeller_simplified.stl</uri>
+            <uri>tug_boat/meshes/vessel_propeller_simplified.stl</uri>
             <scale>0.10000000000000001 0.10000000000000001 0.10000000000000001</scale>
           </mesh>
         </geometry>
@@ -143,7 +143,7 @@
       <sensor name='gps_sensor' type='navsat'>
         <always_on>true</always_on>
         <update_rate>10</update_rate>
-        <topic>/vessel_v2/gps/fix</topic>
+        <topic>/tug_boat/gps/fix</topic>
         <gps/>
       </sensor>
     </link>
@@ -168,7 +168,7 @@
         <pose>0 0 0.20000000000000001 0 0 0</pose>
         <always_on>true</always_on>
         <update_rate>30</update_rate>
-        <topic>/vessel_v2/camera</topic>
+        <topic>/tug_boat/camera</topic>
         <camera>
           <horizontal_fov>1.3959999999999999</horizontal_fov>
           <image>
@@ -187,7 +187,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>10</update_rate>
-        <topic>/vessel_v2/lidar</topic>
+        <topic>/tug_boat/lidar</topic>
         <lidar>
           <scan>
             <horizontal>
@@ -229,7 +229,7 @@
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>5</update_rate>
-        <topic>/vessel_v2/sonar</topic>
+        <topic>/tug_boat/sonar</topic>
         <lidar>
           <scan>
             <horizontal>
@@ -278,12 +278,12 @@
     </plugin>
     <plugin name='gz::sim::systems::OdometryPublisher' filename='gz-sim-odometry-publisher-system'>
       <odom_frame>odom</odom_frame>
-      <robot_base_frame>vessel_v2</robot_base_frame>
+      <robot_base_frame>tug_boat</robot_base_frame>
       <odom_publish_frequency>50</odom_publish_frequency>
       <dimensions>3</dimensions>
     </plugin>
     <plugin name='gz::sim::systems::Thruster' filename='gz-sim-thruster-system'>
-      <namespace>vessel_v2</namespace>
+      <namespace>tug_boat</namespace>
       <joint_name>left_engine_joint</joint_name>
       <max_thrust_cmd>30000.0</max_thrust_cmd>
       <min_thrust_cmd>-20000.0</min_thrust_cmd>
@@ -293,7 +293,7 @@
       <propeller_diameter>1.2</propeller_diameter>
     </plugin>
     <plugin name='gz::sim::systems::Thruster' filename='gz-sim-thruster-system'>
-      <namespace>vessel_v2</namespace>
+      <namespace>tug_boat</namespace>
       <joint_name>right_engine_joint</joint_name>
       <max_thrust_cmd>30000.0</max_thrust_cmd>
       <min_thrust_cmd>-20000.0</min_thrust_cmd>

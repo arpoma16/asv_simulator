@@ -44,7 +44,7 @@ def generate_launch_description():
             'sim.launch.py', headless=LaunchConfiguration('headless'),
             start_rviz=LaunchConfiguration('start_rviz'),
         ),
-        include('spawn_vessel_v2.launch.py', x=vessel_x, z='0.24', yaw=vessel_yaw),
+        include('spawn_tug_boat.launch.py', x=vessel_x, z='0.24', yaw=vessel_yaw),
         include(
             'spawn_uuv.launch.py', condition=IfCondition(LaunchConfiguration('include_uuv')),
             x='0.0', y=str(uuv_y), z='-2.0', yaw=str(math.pi / 2),

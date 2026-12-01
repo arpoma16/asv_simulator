@@ -1,4 +1,4 @@
-"""Start Cadiz Bay with vessel_v2 and an X500 parked on its aft deck."""
+"""Start Cadiz Bay with tug_boat and an X500 parked on its aft deck."""
 
 from pathlib import Path
 
@@ -23,6 +23,6 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='false'),
         include('sim.launch.py', headless=LaunchConfiguration('headless')),
-        include('spawn_vessel_v2.launch.py', z='0.24'),
+        include('spawn_tug_boat.launch.py', z='0.24'),
         include('spawn_uav.launch.py', x='-2.5', z='1.35'),
     ])

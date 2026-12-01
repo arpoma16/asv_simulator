@@ -28,7 +28,7 @@
           <density>1.225</density>
         </density_change>
       </graded_buoyancy>
-      <enable>vessel_v2::base_link</enable>
+      <enable>tug_boat::base_link</enable>
       <enable>uuv_bluerov2_heavy::base_link</enable>
       <enable>nautilus_vessel::base_link</enable>
     </plugin>
@@ -72,5 +72,11 @@
       <specular>0.2 0.2 0.2 1</specular>
       <direction>-0.5 0.1 -0.9</direction>
     </light>
+    <!-- North of the existing inspection routes. -->
+    <include>
+      <uri>model://a36_ocean_infinity</uri>
+      <pose>0 40 0 0 0 0</pose>
+    </include>
+
   </world>
 </sdf>

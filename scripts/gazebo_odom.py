@@ -16,7 +16,7 @@ class GazeboOdom(Node):
 
         self.sub = self.create_subscription(
             Odometry,
-            "/vessel_v2/odometry",
+            "/tug_boat/odometry",
             self.callback,
             10)
 

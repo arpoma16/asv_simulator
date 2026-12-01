@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <sdf version="1.9">
-  <model name="vessel_v2">
+  <model name="tug_boat">
     <link name="base_link">
       <inertial>
         <mass>55000.0</mass>
@@ -35,7 +35,7 @@
         <pose>-2.5 0 0.78 0 0 0</pose>
         <geometry>
           <mesh>
-          <uri>model://vessel_v2/meshes/vessel_simplified.stl</uri>          
+          <uri>model://tug_boat/meshes/vessel_simplified.stl</uri>
           <scale>0.0556 0.0556 0.0556</scale>
           <!-- <scale>0.0556 0.08 0.026</scale>  -->
           </mesh>
@@ -61,7 +61,7 @@
         <pose>0.0 0.0 0.0 0 0 3.14</pose> 
         <geometry>
           <mesh>
-            <uri>model://vessel_v2/meshes/vessel_propeller_simplified.stl</uri>          
+            <uri>model://tug_boat/meshes/vessel_propeller_simplified.stl</uri>
             <scale>0.1 0.1 0.1</scale>
           </mesh>
         </geometry>
@@ -86,7 +86,7 @@
         <pose>0.0 0.0 0.0 0 0.0 3.14</pose> 
         <geometry>
           <mesh>
-            <uri>model://vessel_v2/meshes/vessel_propeller_simplified.stl</uri>          
+            <uri>model://tug_boat/meshes/vessel_propeller_simplified.stl</uri>
             <scale>0.1 0.1 0.1</scale>
           </mesh>
         </geometry>
@@ -151,7 +151,7 @@
       
       <sensor name="gps_sensor" type="navsat">
         <always_on>1</always_on>
-        <update_rate>10</update_rate> <topic>/vessel_v2/gps/fix</topic>
+        <update_rate>10</update_rate> <topic>/tug_boat/gps/fix</topic>
       </sensor>
     </link>
 
@@ -174,7 +174,7 @@
         <pose>0 0 0.2 0 0 0</pose> 
         <always_on>1</always_on>
         <update_rate>30</update_rate>
-        <topic>/vessel_v2/camera</topic>
+        <topic>/tug_boat/camera</topic>
         <camera>
           <horizontal_fov>1.396</horizontal_fov> 
           <image>
@@ -210,7 +210,7 @@
         <always_on>1</always_on>
         <visualize>true</visualize>
         <update_rate>10</update_rate>
-        <topic>/vessel_v2/lidar</topic>
+        <topic>/tug_boat/lidar</topic>
         <lidar>
           <scan>
             <horizontal>
@@ -254,7 +254,7 @@
         <always_on>1</always_on>
         <visualize>true</visualize> 
         <update_rate>5</update_rate>    
-        <topic>/vessel_v2/sonar</topic>
+        <topic>/tug_boat/sonar</topic>
         <lidar>
           <scan>
             <horizontal>
@@ -325,9 +325,9 @@
     </plugin> -->
 
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
-      <odom_topic>/vessel_v2/odometry</odom_topic>
-      <odom_covariance_topic>/vessel_v2/odometry_with_covariance</odom_covariance_topic>
-      <tf_topic>/vessel_v2/pose</tf_topic>
+      <odom_topic>/tug_boat/odometry</odom_topic>
+      <odom_covariance_topic>/tug_boat/odometry_with_covariance</odom_covariance_topic>
+      <tf_topic>/tug_boat/pose</tf_topic>
       <odom_frame>odom</odom_frame>
       <robot_base_frame>base_link</robot_base_frame>
       <odom_publish_frequency>50</odom_publish_frequency>
@@ -367,7 +367,7 @@
 
         
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
-      <topic>/vessel_v2/joint_states</topic>
+      <topic>/tug_boat/joint_states</topic>
     </plugin>
 
   </model>

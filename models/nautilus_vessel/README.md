@@ -13,7 +13,7 @@ meshes attach to the two rotating links at the estimated aft shaft exits,
 ## Flotation and inertia
 
 The model uses one central box and the world’s standard Gazebo buoyancy
-system, as does `vessel_v2`. The 260 kg total mass and seawater density
+system, as does `tug_boat`. The 260 kg total mass and seawater density
 of 1025 kg/m³ require roughly 0.254 m³ of water displacement. Integrating
 the convex outlines of horizontal sections of the assembled STL, with the
 aft drive units excluded at body X < −1.42 m, puts that displacement at

@@ -20,35 +20,35 @@ def vessel_sensor_nodes():
         package='tf2_ros',
         executable='static_transform_publisher',
         name='tf_lidar',
-        arguments=['0.0', '0.0', '0.5', '0.0', '0.0', '0.0', 'lidar_link', 'vessel_v2/lidar_link/gpu_lidar']
+        arguments=['0.0', '0.0', '0.5', '0.0', '0.0', '0.0', 'lidar_link', 'tug_boat/lidar_link/gpu_lidar']
     )
 
     tf_camera = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='tf_camera',
-        arguments=['0.0', '0.0', '0.2', '0.0', '0.0', '0.0', 'camera_link', 'vessel_v2/camera_link/camera']
+        arguments=['0.0', '0.0', '0.2', '0.0', '0.0', '0.0', 'camera_link', 'tug_boat/camera_link/camera']
     )
 
     tf_camera_optical = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='tf_camera_optical',
-        arguments=['0.0', '0.0', '0.0', '-1.5708', '0.0', '-1.5708', 'vessel_v2/camera_link/camera', 'vessel_v2/camera_link/camera_optical']
+        arguments=['0.0', '0.0', '0.0', '-1.5708', '0.0', '-1.5708', 'tug_boat/camera_link/camera', 'tug_boat/camera_link/camera_optical']
     )
 
     tf_sonar = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='tf_sonar',
-        arguments=['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', 'sonar_link', 'vessel_v2/sonar_link/sonar']
+        arguments=['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', 'sonar_link', 'tug_boat/sonar_link/sonar']
     )
 
     tf_gps = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='tf_gps',
-        arguments=['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', 'gps_link', 'vessel_v2/gps_link/gps_sensor']
+        arguments=['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', 'gps_link', 'tug_boat/gps_link/gps_sensor']
     )
 
     pointcloud_to_laserscan_node = Node(
@@ -56,8 +56,8 @@ def vessel_sensor_nodes():
         executable='pointcloud_to_laserscan_node',
         name='pointcloud_to_laserscan',
         remappings=[
-            ('cloud_in', '/vessel_v2/lidar/points'),
-            ('scan', '/vessel_v2/lidar_2d') # Il nuovo topic pulito per lo SLAM
+            ('cloud_in', '/tug_boat/lidar/points'),
+            ('scan', '/tug_boat/lidar_2d') # Il nuovo topic pulito per lo SLAM
         ],
         parameters=[{
             'target_frame': 'lidar_link',
@@ -84,21 +84,22 @@ def vessel_sensor_nodes():
 def vehicle_nodes(context):
     world = LaunchConfiguration('world').perform(context)
     model = LaunchConfiguration('model').perform(context)
-    namespace = 'nautilus' if model == 'nautilus_vessel' else model
+    entity = LaunchConfiguration('entity_name').perform(context) or model
+    namespace = 'nautilus' if model == 'nautilus_vessel' else entity
     odom_topic = f'/{namespace}/odometry'
-    odom_frame = 'odom' if model == 'vessel_v2' else f'{model}/odom'
+    odom_frame = 'odom' if model == 'tug_boat' else f'{entity}/odom'
 
     publishers = [
         Node(
             package='asv_simulator',
             executable='odometry_tf_broadcaster.py',
-            name=f'{model}_odometry_tf',
+            name=f'{entity}_odometry_tf',
             parameters=[{'odom_topic': odom_topic, 'use_sim_time': True}],
         ),
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
-            name=f'{model}_world_to_odom',
+            name=f'{entity}_world_to_odom',
             arguments=['--frame-id', world, '--child-frame-id', odom_frame],
         ),
     ]
@@ -108,6 +109,8 @@ def vehicle_nodes(context):
     )
     with open(urdf_path) as urdf:
         robot_description = urdf.read()
+    if model == 'x500' and entity != model:
+        robot_description = robot_description.replace('x500/', f'{entity}/')
     publishers.append(Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
@@ -121,7 +124,7 @@ def vehicle_nodes(context):
         }],
     ))
 
-    if model == 'vessel_v2':
+    if model == 'tug_boat':
         publishers.extend(vessel_sensor_nodes())
 
     # Gazebo create can exit successfully even when the request times out.
@@ -129,7 +132,7 @@ def vehicle_nodes(context):
     wait_for_odometry = ExecuteProcess(
         cmd=['ros2', 'topic', 'echo', '--once', '--field', 'child_frame_id',
              odom_topic, 'nav_msgs/msg/Odometry'],
-        name=f'wait_for_{model}_odometry',
+        name=f'wait_for_{entity}_odometry',
     )
 
     def start_publishers(event, context):
@@ -149,5 +152,6 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('world'),
         DeclareLaunchArgument('model'),
+        DeclareLaunchArgument('entity_name', default_value=''),
         OpaqueFunction(function=vehicle_nodes),
     ])

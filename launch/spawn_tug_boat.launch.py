@@ -1,4 +1,4 @@
-"""Spawn vessel_v2 in an already running Gazebo ocean world."""
+"""Spawn tug_boat in an already running Gazebo ocean world."""
 
 import os
 
@@ -15,19 +15,19 @@ def generate_launch_description():
     model_file = os.path.join(
         package_share,
         'models',
-        'vessel_v2',
-        'vessel_v2.sdf',
+        'tug_boat',
+        'tug_boat.sdf',
     )
 
     spawn = Node(
         package='ros_gz_sim',
         executable='create',
-        name='spawn_vessel_v2',
+        name='spawn_tug_boat',
         output='screen',
         arguments=[
             '-world', LaunchConfiguration('world'),
             '-file', model_file,
-            '-name', 'vessel_v2',
+            '-name', 'tug_boat',
             '-allow_renaming', 'false',
             '-x', LaunchConfiguration('x'),
             '-y', LaunchConfiguration('y'),
@@ -41,17 +41,17 @@ def generate_launch_description():
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
-        name='vessel_v2_bridge',
+        name='tug_boat_bridge',
         output='screen',
         arguments=[
-            '/vessel_v2/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
-            '/vessel_v2/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-            '/vessel_v2/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
-            '/vessel_v2/camera@sensor_msgs/msg/Image[gz.msgs.Image',
-            '/vessel_v2/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
-            '/vessel_v2/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
-            '/vessel_v2/sonar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
-            '/vessel_v2/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
+            '/tug_boat/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
+            '/tug_boat/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/tug_boat/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
+            '/tug_boat/camera@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/tug_boat/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
+            '/tug_boat/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+            '/tug_boat/sonar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+            '/tug_boat/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
         ],
     )
 
@@ -71,7 +71,7 @@ def generate_launch_description():
                     os.path.join(package_share, 'launch', 'vehicle_tf.launch.py')
                 ),
                 launch_arguments={
-                    'model': 'vessel_v2',
+                    'model': 'tug_boat',
                     'world': LaunchConfiguration('world'),
                 }.items(),
             ),

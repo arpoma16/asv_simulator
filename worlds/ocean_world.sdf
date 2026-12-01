@@ -30,7 +30,7 @@
           <density>1.225</density> 
         </density_change>
       </graded_buoyancy>
-      <enable>vessel_v2::base_link</enable>
+      <enable>tug_boat::base_link</enable>
       <enable>uuv_bluerov2_heavy::base_link</enable>
       <enable>durius::base_link</enable>
       <enable>floating_windturbine::platform</enable>
@@ -75,5 +75,11 @@
     <include>
       <uri>model://floating_windturbine</uri>
     </include>
+    <!-- North of the existing inspection routes. -->
+    <include>
+      <uri>model://a36_ocean_infinity</uri>
+      <pose>0 70 0 0 0 0</pose>
+    </include>
+
   </world>
 </sdf>

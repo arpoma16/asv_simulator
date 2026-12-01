@@ -91,9 +91,9 @@ def generate_launch_description():
             ],
         )
 
-    spawn_vessel_v2 = optional_spawn_launch(
-        'spawn_vessel_v2.launch.py',
-        LaunchConfiguration('spawn_vessel_v2'),
+    spawn_tug_boat = optional_spawn_launch(
+        'spawn_tug_boat.launch.py',
+        LaunchConfiguration('spawn_tug_boat'),
         x=IfElseSubstitution(is_viana, '-25.0', '0.0'),
     )
     spawn_uav = optional_spawn_launch(
@@ -149,6 +149,14 @@ def generate_launch_description():
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
         ],
         output='screen'
+    )
+
+    a36_gps_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='a36_gps_bridge',
+        arguments=['/a36_ocean_infinity/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
+        condition=IfCondition(OrSubstitution(is_viana, EqualsSubstitution(world, 'ocean_world'))),
     )
 
     # 3. Map Server (Lifecycle Node)
@@ -232,9 +240,9 @@ def generate_launch_description():
             description='Rendering engine used by the Gazebo GUI.',
         ),
         DeclareLaunchArgument(
-            'spawn_vessel_v2',
+            'spawn_tug_boat',
             default_value='false',
-            description='Include the vessel_v2 spawn launcher.',
+            description='Include the tug_boat spawn launcher.',
         ),
         DeclareLaunchArgument(
             'spawn_uav',
@@ -265,13 +273,14 @@ def generate_launch_description():
         set_plugin_path,
         gz_sim,
         gz_gui,
-        spawn_vessel_v2,
+        spawn_tug_boat,
         spawn_uav,
         spawn_uuv,
         spawn_durius,
         windturbine_visualization,
         spawn_nautilus,
         bridge,
+        a36_gps_bridge,
 
         # Map server / SLAM restano disabilitati per ora.
         # map_server,

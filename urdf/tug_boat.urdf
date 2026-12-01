@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<robot name="vessel_v2">
+<robot name="tug_boat">
 
   <link name="base_link">
     <inertial>
@@ -16,7 +16,7 @@
     <visual>
       <origin xyz="-2.5 0 0.78" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="package://asv_simulator/models/vessel_v2/meshes/vessel_simplified.stl" scale="0.0556 0.0556 0.0556"/>
+        <mesh filename="package://asv_simulator/models/tug_boat/meshes/vessel_simplified.stl" scale="0.0556 0.0556 0.0556"/>
       </geometry>
     </visual>
   </link>
@@ -30,7 +30,7 @@
     <visual>
       <origin xyz="0.0 0.0 0.0" rpy="0 0 3.14"/>
       <geometry>
-        <mesh filename="package://asv_simulator/models/vessel_v2/meshes/vessel_propeller_simplified.stl" scale="0.1 0.1 0.1"/>
+        <mesh filename="package://asv_simulator/models/tug_boat/meshes/vessel_propeller_simplified.stl" scale="0.1 0.1 0.1"/>
       </geometry>
     </visual>
   </link>
@@ -44,7 +44,7 @@
     <visual>
       <origin xyz="0.0 0.0 0.0" rpy="0 0.0 3.14"/>
       <geometry>
-        <mesh filename="package://asv_simulator/models/vessel_v2/meshes/vessel_propeller_simplified.stl" scale="0.1 0.1 0.1"/>
+        <mesh filename="package://asv_simulator/models/tug_boat/meshes/vessel_propeller_simplified.stl" scale="0.1 0.1 0.1"/>
       </geometry>
     </visual>
   </link>
@@ -154,7 +154,7 @@
     <sensor name="gps_sensor" type="navsat">
       <always_on>1</always_on>
       <update_rate>10</update_rate>
-      <topic>/vessel_v2/gps/fix</topic>
+      <topic>/tug_boat/gps/fix</topic>
     </sensor>
   </gazebo>
 
@@ -163,7 +163,7 @@
       <pose>0 0 0.2 0 0 0</pose>
       <always_on>1</always_on>
       <update_rate>30</update_rate>
-      <topic>/vessel_v2/camera</topic>
+      <topic>/tug_boat/camera</topic>
       <camera>
         <horizontal_fov>1.396</horizontal_fov>
         <image>
@@ -185,7 +185,7 @@
       <always_on>1</always_on>
       <visualize>true</visualize>
       <update_rate>10</update_rate>
-      <topic>/vessel_v2/lidar</topic>
+      <topic>/tug_boat/lidar</topic>
       <lidar>
         <scan>
           <horizontal>
@@ -216,7 +216,7 @@
       <always_on>1</always_on>
       <visualize>true</visualize>
       <update_rate>10</update_rate>
-      <topic>/vessel_v2/lidar</topic>
+      <topic>/tug_boat/lidar</topic>
       <lidar>
         <scan>
           <horizontal>
@@ -247,7 +247,7 @@
       <always_on>1</always_on>
       <visualize>true</visualize>
       <update_rate>5</update_rate>
-      <topic>/vessel_v2/sonar</topic>
+      <topic>/tug_boat/sonar</topic>
       <lidar>
         <scan>
           <horizontal>
@@ -305,7 +305,7 @@
     </plugin>
 
     <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
-      <namespace>vessel_v2</namespace>
+      <namespace>tug_boat</namespace>
       <joint_name>left_engine_joint</joint_name>
       <max_thrust_cmd>30000.0</max_thrust_cmd>
       <min_thrust_cmd>-20000.0</min_thrust_cmd>
@@ -316,7 +316,7 @@
     </plugin>
 
     <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
-      <namespace>vessel_v2</namespace>
+      <namespace>tug_boat</namespace>
       <joint_name>right_engine_joint</joint_name>
       <max_thrust_cmd>30000.0</max_thrust_cmd>
       <min_thrust_cmd>-20000.0</min_thrust_cmd>

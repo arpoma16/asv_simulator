@@ -29,7 +29,7 @@
           <density>1.225</density>
         </density_change>
       </graded_buoyancy>
-      <enable>vessel_v2::base_link</enable>
+      <enable>tug_boat::base_link</enable>
       <enable>uuv_bluerov2_heavy::base_link</enable>
       <enable>durius::base_link</enable>
       <enable>nautilus_vessel::base_link</enable>
@@ -196,7 +196,7 @@
 
     <!--
       Dynamic vehicles are intentionally spawned by their dedicated launch
-      files. sim.launch.py enables the original vessel_v2, x500 and UUV by
+      files. sim.launch.py enables the original tug_boat, x500 and UUV by
       default, preserving the simulator's previous startup behaviour.
     -->
 

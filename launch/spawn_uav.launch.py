@@ -1,6 +1,7 @@
 """Spawn the x500 UAV in an already running Gazebo ocean world."""
 
 import os
+import re
 import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_directory
@@ -14,11 +15,14 @@ from launch_ros.actions import Node
 
 def spawn_nodes(context):
     package_share = get_package_share_directory('asv_simulator')
+    vehicle = LaunchConfiguration('vehicle_name').perform(context)
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', vehicle):
+        raise ValueError(f'Invalid UAV name: {vehicle!r}')
     # PX4's Gazebo bridge resolves the native sensor path from the model name.
-    # The ROS bridge exposes this fix at /x500/gps/fix.
+    # The ROS bridge exposes this fix in the vehicle namespace.
     navsat_topic = [
         '/world/', LaunchConfiguration('world'),
-        '/model/x500/link/base_link/sensor/navsat_sensor/navsat',
+        f'/model/{vehicle}/link/base_link/sensor/navsat_sensor/navsat',
     ]
     model_file = os.path.join(
         package_share,
@@ -30,29 +34,37 @@ def spawn_nodes(context):
     external = IfCondition(LaunchConfiguration('external_control')).evaluate(context)
     model_arguments = ['-file', model_file]
     command_bridges = [
-        '/x500/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
-        '/x500/enable@std_msgs/msg/Bool]gz.msgs.Boolean',
+        f'/{vehicle}/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
+        f'/{vehicle}/enable@std_msgs/msg/Bool]gz.msgs.Boolean',
     ]
-    if external:
+    if external or vehicle != 'x500':
         sdf = ET.parse(model_file).getroot()
         model = sdf.find('model')
         controller = model.find(
             "plugin[@name='gz::sim::systems::MulticopterVelocityControl']"
         )
-        if controller is not None:
+        model.set('name', vehicle)
+        odometry = model.find("plugin[@name='gz::sim::systems::OdometryPublisher']")
+        for key in ('odom_topic', 'odom_covariance_topic', 'tf_topic',
+                    'odom_frame', 'robot_base_frame'):
+            topic = odometry.find(key)
+            topic.text = topic.text.replace('x500/', f'{vehicle}/', 1)
+        if external:
             model.remove(controller)
+            command_bridges = []
+        else:
+            controller.find('robotNamespace').text = f'/{vehicle}'
         model_arguments = ['-string', ET.tostring(sdf, encoding='unicode')]
-        command_bridges = []
 
     spawn = Node(
         package='ros_gz_sim',
         executable='create',
-        name='spawn_x500',
+        name=f'spawn_{vehicle}',
         output='screen',
         arguments=[
             '-world', LaunchConfiguration('world'),
             *model_arguments,
-            '-name', 'x500',
+            '-name', vehicle,
             '-allow_renaming', 'false',
             '-x', LaunchConfiguration('x'),
             '-y', LaunchConfiguration('y'),
@@ -66,17 +78,17 @@ def spawn_nodes(context):
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
-        name='x500_bridge',
+        name=f'{vehicle}_bridge',
         output='screen',
         arguments=[
-            '/x500/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            f'/{vehicle}/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             *command_bridges,
             [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
         ],
         remappings=[
             (
                 navsat_topic,
-                '/x500/gps/fix',
+                f'/{vehicle}/gps/fix',
             ),
         ],
     )
@@ -91,6 +103,7 @@ def spawn_nodes(context):
                 ),
                 launch_arguments={
                     'model': 'x500',
+                    'entity_name': vehicle,
                     'world': LaunchConfiguration('world'),
                 }.items(),
             ),
@@ -100,6 +113,7 @@ def spawn_nodes(context):
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('vehicle_name', default_value='x500'),
         DeclareLaunchArgument('external_control', default_value='false'),
         DeclareLaunchArgument('world', default_value='ocean_world'),
         DeclareLaunchArgument('x', default_value='-2.5'),
