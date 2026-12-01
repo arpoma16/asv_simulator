@@ -1,7 +1,6 @@
 import os
 from launch import LaunchDescription
 from launch.actions import (
-    AppendEnvironmentVariable,
     DeclareLaunchArgument,
     ExecuteProcess,
     GroupAction,
@@ -19,17 +18,16 @@ from launch.substitutions import (
     PathJoinSubstitution,
 )
 from launch_ros.actions import Node, LifecycleNode
-from ament_index_python.packages import (
-    get_package_prefix,
-    get_package_share_directory,
-)
+from ament_index_python.packages import get_package_share_directory
 
 
 def generate_launch_description():
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
     pkg_asv_sim = get_package_share_directory('asv_simulator')
-    pkg_asv_sim_prefix = get_package_prefix('asv_simulator')
-    
+
+    # GZ_SIM_RESOURCE_PATH and GZ_SIM_SYSTEM_PLUGIN_PATH are set by the package's
+    # ament environment hooks (hooks/*.dsv.in): source install/setup.bash first.
+
     world = LaunchConfiguration('world')
     is_viana = EqualsSubstitution(world, 'viana_port')
     world_file = PathJoinSubstitution([pkg_asv_sim, 'worlds', [world, '.sdf']])
@@ -37,16 +35,6 @@ def generate_launch_description():
         pkg_asv_sim, 'configs', LaunchConfiguration('rviz_config')
     ])
     map_yaml_file = os.path.join(pkg_asv_sim, 'map', 'map.yaml')
-
-    set_model_path = AppendEnvironmentVariable(
-        'GZ_SIM_RESOURCE_PATH',
-        os.path.join(pkg_asv_sim, 'models')
-    )
-
-    set_plugin_path = AppendEnvironmentVariable(
-        'GZ_SIM_SYSTEM_PLUGIN_PATH',
-        os.path.join(pkg_asv_sim_prefix, 'lib')
-    )
 
     # Start physics independently. Gazebo's combined mode can wait for GUI
     # startup before loading the world, which also blocks entity creation.
@@ -281,8 +269,6 @@ def generate_launch_description():
             default_value='false',
             description='Optionally spawn Nautilus with the main simulator.',
         ),
-        set_model_path,
-        set_plugin_path,
         gz_sim,
         gz_gui,
         spawn_tug_boat,

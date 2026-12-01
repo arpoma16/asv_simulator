@@ -73,4 +73,12 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}
 )
 
+# Gazebo environment hooks: sourcing this package's install/setup.bash makes
+# `gz sim` find the models (model://...) and the GenericMotorModel plugin
+# without going through sim.launch.py. Must come before ament_package().
+ament_environment_hooks(
+  "${CMAKE_CURRENT_SOURCE_DIR}/hooks/gz_sim_resource_path.dsv.in"
+  "${CMAKE_CURRENT_SOURCE_DIR}/hooks/gz_sim_system_plugin_path.dsv.in"
+)
+
 ament_package()
