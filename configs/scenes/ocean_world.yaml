@@ -1,0 +1,11 @@
+# Initial poses of the robots spawned by sim.launch.py in ocean_world (metres in the world frame,
+# ENU: x east, y north, z up; yaw in radians). A robot missing here keeps its spawn_*.launch.py default.
+# Robots are 100 m apart on a line 100 m south of the wind turbine (at the origin).
+nautilus:  {x: -100.0, y: -100.0, z: 0.079753, yaw: 0.0}
+tug_boat:  {x:    0.0, y: -100.0, z: 0.0,      yaw: 0.0}
+x500:      {x:  100.0, y: -100.0, z: 2.0,      yaw: 0.0}
+uuv:       {x:  200.0, y: -100.0, z: -1.0,     yaw: 0.0}
+# Objects to inspect (not robots). The wind turbine is spawned unless spawn_windturbine:=false.
+windturbine: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
+# DURIUS is an object to inspect, not a robot: only spawned when spawn_durius:=true.
+durius:    {x: 25.0, y: 0.0, z: 1.8, yaw: 0.0}

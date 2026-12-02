@@ -75,9 +75,7 @@
       <pose>0 0 56.23535 0 0 0</pose>
     </include>
 
-    <include>
-      <uri>model://floating_windturbine</uri>
-    </include>
+    <!-- The floating wind turbine is spawned by sim.launch.py (configs/scenes/ocean_world.yaml). -->
     <!-- North of the existing inspection routes. -->
     <include>
       <uri>model://a36_ocean_infinity</uri>

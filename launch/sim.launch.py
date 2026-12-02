@@ -1,17 +1,18 @@
 import os
+import yaml
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
     GroupAction,
     IncludeLaunchDescription,
+    OpaqueFunction,
 )
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (
     AndSubstitution,
     EqualsSubstitution,
-    IfElseSubstitution,
     LaunchConfiguration,
     NotSubstitution,
     OrSubstitution,
@@ -79,28 +80,47 @@ def generate_launch_description():
             ],
         )
 
-    spawn_tug_boat = optional_spawn_launch(
-        'spawn_tug_boat.launch.py',
-        LaunchConfiguration('spawn_tug_boat'),
-        x=IfElseSubstitution(is_viana, '-25.0', '0.0'),
-    )
-    spawn_uav = optional_spawn_launch(
-        'spawn_uav.launch.py',
-        LaunchConfiguration('spawn_uav'),
-        external_control=LaunchConfiguration('x500_external_control'),
-        x=IfElseSubstitution(is_viana, '0.0', '-2.5'),
-        y=IfElseSubstitution(is_viana, '-18.0', '0.0'),
-    )
-    spawn_uuv = optional_spawn_launch(
-        'spawn_uuv.launch.py',
-        LaunchConfiguration('spawn_uuv'),
-        x=IfElseSubstitution(is_viana, '20.0', '5.0'),
-    )
-    spawn_durius = optional_spawn_launch(
-        'spawn_durius.launch.py',
-        OrSubstitution(is_viana, LaunchConfiguration('spawn_durius')),
-        spawn_entity=NotSubstitution(is_viana),
-    )
+    # Initial poses come from configs/scenes/<scene>.yaml (scene defaults to the
+    # world name). An entity missing from the file keeps its spawn_*.launch.py default.
+    def spawn_entities(context):
+        scene = LaunchConfiguration('scene').perform(context) or world.perform(context)
+        scene_file = scene if os.path.isabs(scene) else os.path.join(
+            pkg_asv_sim, 'configs', 'scenes', f'{scene}.yaml')
+        with open(scene_file, encoding='utf-8') as stream:
+            poses = yaml.safe_load(stream) or {}
+
+        def pose(entity):
+            values = poses.get(entity) or {}
+            return {key: str(float(values[key]))
+                    for key in ('x', 'y', 'z', 'roll', 'pitch', 'yaw') if key in values}
+
+        return [
+            optional_spawn_launch(
+                'spawn_tug_boat.launch.py', LaunchConfiguration('spawn_tug_boat'),
+                **pose('tug_boat')),
+            optional_spawn_launch(
+                'spawn_uav.launch.py', LaunchConfiguration('spawn_uav'),
+                external_control=LaunchConfiguration('x500_external_control'),
+                **pose('x500')),
+            optional_spawn_launch(
+                'spawn_uuv.launch.py', LaunchConfiguration('spawn_uuv'),
+                **pose('uuv')),
+            optional_spawn_launch(
+                'spawn_durius.launch.py',
+                OrSubstitution(is_viana, LaunchConfiguration('spawn_durius')),
+                spawn_entity=NotSubstitution(is_viana),
+                **pose('durius')),
+            optional_spawn_launch(
+                'spawn_nautilus.launch.py', LaunchConfiguration('spawn_nautilus'),
+                **pose('nautilus')),
+            # The turbine is only part of ocean_world (its odometry bridge is too).
+            optional_spawn_launch(
+                'spawn_windturbine.launch.py',
+                AndSubstitution(EqualsSubstitution(world, 'ocean_world'),
+                                LaunchConfiguration('spawn_windturbine')),
+                **pose('windturbine')),
+        ]
+
     windturbine_imu_topic = [
         '/world/', world, '/model/floating_windturbine/link/platform/sensor/imu_sensor/imu',
     ]
@@ -133,13 +153,6 @@ def generate_launch_description():
             ),
         ],
     )
-    spawn_nautilus = optional_spawn_launch(
-        'spawn_nautilus.launch.py',
-        LaunchConfiguration('spawn_nautilus'),
-        x=IfElseSubstitution(is_viana, '-37.0', '-10.0'),
-        y=IfElseSubstitution(is_viana, '-17.0', '0.0'),
-    )
-    
     # Global bridge. Entity-specific bridges live in their spawn launch files.
     bridge = Node(
         package='ros_gz_bridge',
@@ -269,14 +282,20 @@ def generate_launch_description():
             default_value='false',
             description='Optionally spawn Nautilus with the main simulator.',
         ),
+        DeclareLaunchArgument(
+            'spawn_windturbine',
+            default_value='true',
+            description='Spawn the floating wind turbine (ocean_world only).',
+        ),
+        DeclareLaunchArgument(
+            'scene',
+            default_value='',
+            description='Initial poses: a name in configs/scenes/ or a YAML path. Empty = the world name.',
+        ),
         gz_sim,
         gz_gui,
-        spawn_tug_boat,
-        spawn_uav,
-        spawn_uuv,
-        spawn_durius,
+        OpaqueFunction(function=spawn_entities),
         windturbine_visualization,
-        spawn_nautilus,
         bridge,
         a36_gps_bridge,
 

@@ -1,0 +1,6 @@
+# Initial poses in viana_port (metres, ENU world frame; yaw in radians): the former overrides of sim.launch.py.
+# DURIUS is not here: this world already includes it (worlds/viana_port.sdf), static at 0 0 1.8.
+nautilus:  {x: -37.0, y: -17.0, z: 0.079753, yaw: 0.0}
+tug_boat:  {x: -25.0, y:   0.0, z: 0.0,      yaw: 0.0}
+x500:      {x:   0.0, y: -18.0, z: 2.0,      yaw: 0.0}
+uuv:       {x:  20.0, y:   0.0, z: -1.0,     yaw: 0.0}

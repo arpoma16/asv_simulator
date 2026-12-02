@@ -1,0 +1,7 @@
+# Initial poses in cadiz_bay (metres, ENU world frame; yaw in radians): the former spawn_*.launch.py defaults.
+nautilus:  {x: -10.0, y: 0.0, z: 0.079753, yaw: 0.0}
+tug_boat:  {x:   0.0, y: 0.0, z: 0.0,      yaw: 0.0}
+x500:      {x:  -2.5, y: 0.0, z: 2.0,      yaw: 0.0}
+uuv:       {x:   5.0, y: 0.0, z: -1.0,     yaw: 0.0}
+# DURIUS is an object to inspect, not a robot: only spawned when spawn_durius:=true.
+durius:    {x:  25.0, y: 0.0, z: 1.8,      yaw: 0.0}
