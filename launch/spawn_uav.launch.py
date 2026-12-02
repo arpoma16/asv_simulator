@@ -28,6 +28,10 @@ def spawn_nodes(context):
         '/world/', LaunchConfiguration('world'),
         f'/model/{vehicle}/link/base_link/sensor/navsat_sensor/navsat',
     ]
+    imu_topic = [
+        '/world/', LaunchConfiguration('world'),
+        f'/model/{vehicle}/link/base_link/sensor/imu_sensor/imu',
+    ]
     model_file = os.path.join(
         package_share,
         'models',
@@ -95,6 +99,10 @@ def spawn_nodes(context):
             (
                 navsat_topic,
                 f'/{vehicle}/gps/fix',
+            ),
+            (
+                imu_topic,
+                f'/{vehicle}/imu',
             ),
         ],
     )

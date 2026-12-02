@@ -54,6 +54,8 @@ def generate_launch_description():
             [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
             [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
             '/uuv_bluerov2_heavy/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/uuv_bluerov2_heavy/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
+            '/uuv_bluerov2_heavy/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
             '/uuv_bluerov2_heavy/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
         ],
         remappings=[

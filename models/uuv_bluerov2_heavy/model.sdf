@@ -57,6 +57,7 @@
             <sensor name="imu_sensor" type="imu">
                 <always_on>1</always_on>
                 <update_rate>250</update_rate>
+                <topic>/uuv_bluerov2_heavy/imu</topic>
                 <imu>
                     <angular_velocity>
                         <x>
@@ -115,6 +116,7 @@
             <sensor name="navsat_sensor" type="navsat">
                 <always_on>1</always_on>
                 <update_rate>30</update_rate>
+                <topic>/uuv_bluerov2_heavy/gps/fix</topic>
             </sensor>
         </link>
         <joint name="thruster0_joint" type="revolute">
