@@ -49,13 +49,26 @@ def generate_launch_description():
         ],
     )
 
+    imu_topic = [
+        '/world/', world, '/model/durius/link/base_link/sensor/imu_sensor/imu',
+    ]
+    navsat_topic = [
+        '/world/', world, '/model/durius/link/base_link/sensor/navsat_sensor/navsat',
+    ]
+
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         name='durius_bridge',
         output='screen',
         arguments=[
+            [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
+            [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
             '/durius/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+        ],
+        remappings=[
+            (imu_topic, '/durius/imu/data'),
+            (navsat_topic, '/durius/gps/fix'),
         ],
     )
 

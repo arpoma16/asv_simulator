@@ -38,12 +38,17 @@ def generate_launch_description():
         ],
     )
 
+    imu_topic = [
+        '/world/', LaunchConfiguration('world'), '/model/tug_boat/link/base_link/sensor/imu_sensor/imu',
+    ]
+
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         name='tug_boat_bridge',
         output='screen',
         arguments=[
+            [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
             '/tug_boat/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
             '/tug_boat/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/tug_boat/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
@@ -52,6 +57,9 @@ def generate_launch_description():
             '/tug_boat/lidar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
             '/tug_boat/sonar/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
             '/tug_boat/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat',
+        ],
+        remappings=[
+            (imu_topic, '/tug_boat/imu/data'),
         ],
     )
 

@@ -113,15 +113,27 @@ def generate_launch_description():
         OrSubstitution(is_viana, LaunchConfiguration('spawn_durius')),
         spawn_entity=NotSubstitution(is_viana),
     )
+    windturbine_imu_topic = [
+        '/world/', world, '/model/floating_windturbine/link/platform/sensor/imu_sensor/imu',
+    ]
+    windturbine_navsat_topic = [
+        '/world/', world, '/model/floating_windturbine/link/platform/sensor/navsat_sensor/navsat',
+    ]
     windturbine_visualization = GroupAction(
         condition=IfCondition(EqualsSubstitution(world, 'ocean_world')),
         actions=[
             Node(
                 package='ros_gz_bridge',
                 executable='parameter_bridge',
-                name='windturbine_odometry_bridge',
+                name='windturbine_sensor_bridge',
                 arguments=[
                     '/floating_windturbine/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+                    [*windturbine_imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
+                    [*windturbine_navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
+                ],
+                remappings=[
+                    (windturbine_imu_topic, '/floating_windturbine/imu/data'),
+                    (windturbine_navsat_topic, '/floating_windturbine/gps/fix'),
                 ],
                 output='screen',
             ),

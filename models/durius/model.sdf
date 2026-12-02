@@ -7,6 +7,15 @@
     <pose>0 0 1.8 0 0 0</pose>
 
     <link name="base_link">
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+      </sensor>
+
       <inertial>
         <!-- Centre of gravity 3 m below the geometric centre. -->
         <pose>0 0 -3.0 0 0 0</pose>

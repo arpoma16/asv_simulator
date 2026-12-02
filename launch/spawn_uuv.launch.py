@@ -38,14 +38,27 @@ def generate_launch_description():
         ],
     )
 
+    imu_topic = [
+        '/world/', LaunchConfiguration('world'), '/model/uuv_bluerov2_heavy/link/base_link/sensor/imu_sensor/imu',
+    ]
+    navsat_topic = [
+        '/world/', LaunchConfiguration('world'), '/model/uuv_bluerov2_heavy/link/base_link/sensor/navsat_sensor/navsat',
+    ]
+
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         name='uuv_bridge',
         output='screen',
         arguments=[
+            [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
+            [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
             '/uuv_bluerov2_heavy/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/uuv_bluerov2_heavy/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
+        ],
+        remappings=[
+            (imu_topic, '/uuv_bluerov2_heavy/imu/data'),
+            (navsat_topic, '/uuv_bluerov2_heavy/gps/fix'),
         ],
     )
 

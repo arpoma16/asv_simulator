@@ -20,6 +20,10 @@ def spawn_nodes(context):
         raise ValueError(f'Invalid UAV name: {vehicle!r}')
     # PX4's Gazebo bridge resolves the native sensor path from the model name.
     # The ROS bridge exposes this fix in the vehicle namespace.
+    imu_topic = [
+        '/world/', LaunchConfiguration('world'),
+        f'/model/{vehicle}/link/base_link/sensor/imu_sensor/imu',
+    ]
     navsat_topic = [
         '/world/', LaunchConfiguration('world'),
         f'/model/{vehicle}/link/base_link/sensor/navsat_sensor/navsat',
@@ -84,8 +88,10 @@ def spawn_nodes(context):
             f'/{vehicle}/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             *command_bridges,
             [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
+            [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
         ],
         remappings=[
+            (imu_topic, f'/{vehicle}/imu/data'),
             (
                 navsat_topic,
                 f'/{vehicle}/gps/fix',

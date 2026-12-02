@@ -40,15 +40,28 @@ def generate_launch_description():
         ],
     )
 
+    imu_topic = [
+        '/world/', LaunchConfiguration('world'), '/model/nautilus_vessel/link/base_link/sensor/imu_sensor/imu',
+    ]
+    navsat_topic = [
+        '/world/', LaunchConfiguration('world'), '/model/nautilus_vessel/link/base_link/sensor/navsat_sensor/navsat',
+    ]
+
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         name='nautilus_bridge',
         output='screen',
         arguments=[
+            [*imu_topic, '@sensor_msgs/msg/Imu[gz.msgs.IMU'],
+            [*navsat_topic, '@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat'],
             '/nautilus/command/motor_speed@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
             f'{odom_topic}@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             f'{joint_state_topic}@sensor_msgs/msg/JointState[gz.msgs.Model',
+        ],
+        remappings=[
+            (imu_topic, '/nautilus/imu/data'),
+            (navsat_topic, '/nautilus/gps/fix'),
         ],
     )
 
