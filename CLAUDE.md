@@ -32,6 +32,8 @@ hermano `vessel_system`. Los dos solo se comunican por topics ROS 2.
   El mapeo está en `vessel_system/surface_models.py` (`model_namespace`).
 - Sensores: `/<namespace>/gps/fix`, etc. El Nautilus tiene GPS desde nuestros cambios; su
   control **no** lo usa (navega por odometría).
+- DURIUS y el aerogenerador flotante no son robots, pero upstream (`aa15bf4`) les añadió `navsat`
+  e `imu` con su bridge (`/durius/gps/fix`, `/floating_windturbine/gps/fix`...). Nada los consume.
 - `vessel_v2` se renombró a `tug_boat` en upstream (commit `29860d7`). Ya no existe ese nombre.
 - Antes de afirmar un nombre de topic, compruébalo con `ros2 topic list` o leyendo el
   `spawn_*.launch.py`: han cambiado varias veces.
